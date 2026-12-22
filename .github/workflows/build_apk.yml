@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,3 +41,11 @@ jobs:
         with:
           name: itari-pro-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish direct APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "إطاري برو v1.0.0"
+          body: "ملف APK جاهز للتثبيت المباشر على أندرويد بدون فك ضغط."
+          files: build/app/outputs/flutter-apk/app-release.apk
